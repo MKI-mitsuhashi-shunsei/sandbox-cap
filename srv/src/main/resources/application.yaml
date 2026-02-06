@@ -1,0 +1,33 @@
+---
+spring:
+  config.activate.on-profile: default
+  sql.init.schema-locations: classpath:schema-h2.sql
+cds:
+  data-source.auto-config.enabled: false
+---
+management:
+  endpoint:
+    health:
+      show-components: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    defaults:
+      enabled: false
+    ping:
+      enabled: true
+    db:
+      enabled: true
+#object-storeインスタンスの情報
+#ローカルテストの時、object-storeインスタンスの情報の「sas_token」が変わる度にを下記の「sas_token」を変える必要がある
+vcap:
+  services:
+    sharedstorage-objectstore-ups:
+      credentials:
+        sas_token: sv=2025-05-05&spr=https&si=4597ea1d-141a-49af-ace3-a6f0cb192fc2&sr=c&sig=UlfWoI9fq%2FBC39BYYNeJMGlzkXkH7uVKqTFoRljR3v8%3D
+        container_name: sapcp-osaas-1183743f-1995-4692-aea0-f24884453fa6-zrs
+        container_uri: https://sapcpxfnnkgdogbh8ihm6i68.z29.blob.storage.azure.net/sapcp-osaas-1183743f-1995-4692-aea0-f24884453fa6-zrs

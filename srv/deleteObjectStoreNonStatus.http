@@ -1,0 +1,12 @@
+##
+post http://localhost:8080/odata/v4/ObjectStoreService/deleteObjectStoreNonStatus
+Content-Type: application/json
+Authorization: Basic authenticated:
+
+{
+    "attache_fileName": "設置手配_参考資料3.csv",
+    "uuid": "550e8400-e29b-41d4-a716-446655440051",
+    "document_number" : "受注"
+}
+
+##
